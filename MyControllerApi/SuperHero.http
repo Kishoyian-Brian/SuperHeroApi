@@ -1,0 +1,67 @@
+@host = http://localhost:5064
+
+### Get all heroes (empty or existing list)
+GET {{host}}/api/SuperHero
+Accept: application/json
+
+###
+
+### Create hero - Bruce Wayne
+POST {{host}}/api/SuperHero
+Content-Type: application/json
+
+{
+  "firstName": "Bruce",
+  "lastName": "Wayne",
+  "place": "Gotham"
+}
+
+###
+
+### Create hero - Clark Kent
+POST {{host}}/api/SuperHero
+Content-Type: application/json
+
+{
+  "firstName": "Clark",
+  "lastName": "Kent",
+  "place": "Metropolis"
+}
+
+###
+
+### Get hero by id (use id from create response)
+GET {{host}}/api/SuperHero/1
+Accept: application/json
+
+###
+
+### Update hero
+PUT {{host}}/api/SuperHero/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "firstName": "Bruce",
+  "lastName": "Wayne",
+  "place": "Gotham City"
+}
+
+###
+
+### Get hero after update
+GET {{host}}/api/SuperHero/1
+Accept: application/json
+
+###
+
+### Delete hero
+DELETE {{host}}/api/SuperHero/1
+
+###
+
+### Get deleted hero (expect 404)
+GET {{host}}/api/SuperHero/1
+Accept: application/json
+
+###
